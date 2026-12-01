@@ -23,7 +23,7 @@ Each Dockerfile pins the upstream release:
 ARG BUILDAPP="v7.0.3.10918"
 ```
 
-[Renovate](https://docs.renovatebot.com/) opens and automerges a PR when a new release appears. It also keeps the base image digests and GitHub Actions up to date. Each app has its own workflow (`.github/workflows/build_<app>.yaml`), which runs when that app's folder changes on `main` and pushes the image to GHCR. Base image updates from Renovate trigger a rebuild the same way. You can also start a build manually from the Actions tab.
+[Renovate](https://docs.renovatebot.com/) opens and automerges a PR when a new release appears. It also keeps the base image digests and GitHub Actions up to date. Each app has its own workflow (`.github/workflows/build_<app>.yaml`). On a pull request it builds the image without pushing it, as a check. Renovate only automerges once that check passes. On `main`, the workflow builds the image and pushes it to GHCR. Base image updates from Renovate trigger a rebuild the same way. You can also start a build manually from the Actions tab.
 
 ## Adding an app
 
