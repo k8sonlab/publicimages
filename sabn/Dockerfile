@@ -1,7 +1,7 @@
 FROM ubuntu:resolute@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # renovatebot: datasource=github-releases depName=sabnzbd/sabnzbd
-ARG BUILDAPP="5.2.0"
+ARG BUILDAPP="5.2.1"
 
 # environment settings
 ARG DEBIAN_FRONTEND="noninteractive"
